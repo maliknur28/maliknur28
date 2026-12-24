@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokumentasi API</title>
+    <style>
+        :root {
+            --bg: #f6f8f7;
+            --card: #fff;
+            --ink: #17211d;
+            --muted: #5d6b65;
+            --line: #dce4e0;
+            --brand: #0f6b4f;
+            --code: #13201b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font: 15px/1.6 system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--ink)
+        }
+
+        header {
+            background: var(--brand);
+            color: #fff;
+            padding: 32px 24px
+        }
+
+        header h1 {
+            margin: 0 0 4px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 32px;
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px
+        }
+
+        nav {
+            position: sticky;
+            top: 16px;
+            align-self: start
+        }
+
+        nav a {
+            display: block;
+            padding: 5px 0;
+            color: var(--brand);
+            text-decoration: none
+        }
+
+        nav a:hover {
+            text-decoration: underline
+        }
+
+        h2 {
+            margin: 32px 0 12px;
+            border-bottom: 2px solid var(--line);
+            padding-bottom: 6px
+        }
+
+        pre {
+            background: var(--code);
+            color: #dcefe6;
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto
+        }
+
+        code {
+            font-family: ui-monospace, Consolas, monospace;
+            font-size: 13px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card)
+        }
+
+        th,
+        td {
+            border: 1px solid var(--line);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top
+        }
+
+        details {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            padding: 10px 14px
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .m {
+            display: inline-block;
+            min-width: 62px;
+            text-align: center;
+            border-radius: 4px;
+            color: #fff;
+            font: 700 12px/22px monospace;
+            margin-right: 8px
+        }
+
+        .get {
+            background: #1769aa
+        }
+
+        .post {
+            background: #18794e
+        }
+
+        .patch {
+            background: #9a6200
+        }
+
+        .delete {
+            background: #b3302f
+        }
+
+        .cols {
+            color: var(--muted);
+            overflow-wrap: anywhere
+        }
+
+        @media(max-width:720px) {
+            .layout {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            nav {
+                position: static
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Dokumentasi API</h1>
+        <div>Standard public schema, versi 17.2 (Supabase REST)</div>
+    </header>
+
+    <div class="layout">
+        <nav>
+            <a href="#mulai">Memulai</a>
+            <a href="#operasi">Operasi</a>
+            <a href="#query">Parameter query</a>
+            <a href="#akun">Akun dan notifikasi</a>
+            <a href="#keuangan">Keuangan</a>
+            <a href="#chat">Chat</a>
+            <a href="#ai">AI</a>
+        </nav>
+
+        <main>
+            <section id="mulai">
+                <h2>Memulai</h2>
+                <p>Base URL:</p>
+                <pre><code>https://heqnundqluiztzplctnu.supabase.co/rest/v1</code></pre>
+                <p>Header yang digunakan:</p>
+                <pre><code>apikey: YOUR_API_KEY
+Authorization: Bearer USER_ACCESS_TOKEN
+Content-Type: application/json</code></pre>
+            </section>
+
+            <section id="operasi">
+                <h2>Operasi</h2>
+                <p>Setiap tabel di bawah mendukung empat operasi berikut.</p>
+                <table>
+                    <tr>
+                        <th>Endpoint</th>
+                        <th>Fungsi</th>
+                        <th>Respons sukses</th>
+                    </tr>
+                    <tr>
+                        <td><span class="m get">GET</span><code>/{tabel}</code></td>
+                        <td>Mengambil data</td>
+                        <td>200, 206</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m post">POST</span><code>/{tabel}</code></td>
+                        <td>Menambah data</td>
+                        <td>201</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m patch">PATCH</span><code>/{tabel}?id=eq.{id}</code></td>
+                        <td>Mengubah data</td>
+                        <td>204</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m delete">DELETE</span><code>/{tabel}?id=eq.{id}</code></td>
+                        <td>Menghapus data</td>
+                        <td>204</td>
+                    </tr>
+                </table>
+                <p>Contoh menambah dompet:</p>
+                <pre><code>curl -X POST "https://heqnundqluiztzplctnu.supabase.co/rest/v1/wallets" \
+  -H "apikey: YOUR_API_KEY" \
+  -H "Authorization: Bearer USER_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"user_id":"USER_ID","name":"Tunai","type":"WALLET_TYPE"}'</code></pre>
+            </section>
+
+            <section id="query">
+                <h2>Parameter query</h2>
+                <table>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Fungsi</th>
+                        <th>Contoh</th>
+                    </tr>
+                    <tr>
+                        <td><code>select</code></td>
+                        <td>Memilih kolom</td>
+                        <td><code>?select=id,name</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>{kolom}</code></td>
+                        <td>Memfilter baris</td>
+                        <td><code>?type=eq.VALUE</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>order</code></td>
+                        <td>Mengurutkan</td>
+                        <td><code>?order=created_at.desc</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>limit</code>, <code>offset</code></td>
+                        <td>Paginasi</td>
+                        <td><code>?limit=10&amp;offset=20</code></td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="akun">
+                <h2>Akun dan notifikasi</h2>
+                <details>
+                    <summary>/profiles</summary>
+                    <p class="cols">id, username, display_name, avatar_url, avatar_preset, banner_url, bio, status_text,
+                        default_currency, locale, theme, accent_color, balance_card_style, date_format, number_format,
+                        first_day_of_week, financial_month_start_day, reduce_motion, hide_balance, analytics_enabled,
+                        privacy_allow_messages, privacy_show_online, privacy_read_receipts, notification_preferences,
+                        last_seen_at, created_at, updated_at</p>
+                </details>
+                <details>
+                    <summary>/notifications</summary>
+                    <p class="cols">id, user_id, type, title, body, payload, is_read, read_at, created_at</p>
+                </details>
+                <details>
+                    <summary>/device_tokens</summary>
+                    <p class="cols">id, user_id, token, platform, created_at, updated_at</p>
+                </details>
+                <details>
+                    <summary>/blocks</summary>
+                    <p class="cols">id, blocker_id, blocked_id, created_at</p>
+                </details>
+                <details>
+                    <summary>/reports</summary>
+                    <p class="cols">id, reporter_id, reported_user_id, message_id, reason, details, status, created_at
+                    </p>
+                </details>
+            </section>
+
+            <section id="keuangan">
+                <h2>Keuangan</h2>
+                <details>
+                    <summary>/wallets</summary>
+                    <p class="cols">id, user_id, name, type, icon, color, initial_balance, current_balance, currency,
+                        is_primary, is_archived, sort_order, created_at, updated_at, deleted_at</p>
+                </details>
+                <details>
+                    <summary>/categories</summary>
+                    <p class="cols">id, user_id, name, name_en, icon, color, type, is_default, sort_order, created_at,
+                        updated_at, deleted_at</p>
+                </details>
+                <details>
+                    <summary>/transactions</summary>
+                    <p class="cols">id, user_id, wallet_id, to_wallet_id, category_id, type, amount, admin_fee,
+                        occurred_at, note, attachment_url, tags, location_name, latitude, longitude, source,
+                        recurring_id, created_at, updated_at, deleted_at</p>
+                </details>
+                <details>
+                    <summary>/recurring_transactions</summary>
+                    <p class="cols">id, user_id, wallet_id, to_wallet_id, category_id, type, amount, admin_fee,
+                        frequency, interval_count, next_run_at, end_at, note, is_active, created_at, updated_at,
+                        deleted_at</p>
+                </details>
+                <details>
+                    <summary>/budgets</summary>
+                    <p class="cols">id, user_id, category_id, amount_limit, period, start_date, alert_80_sent,
+                        alert_100_sent, is_active, created_at, updated_at, deleted_at</p>
+                </details>
+                <details>
+                    <summary>/saving_goals</summary>
+                    <p class="cols">id, user_id, source_wallet_id, name, target_amount, current_amount, deadline, icon,
+                        color, image_url, reminder_frequency, last_milestone_notified, is_completed, completed_at,
+                        created_at, updated_at, deleted_at</p>
+                </details>
+                <details>
+                    <summary>/goal_deposits</summary>
+                    <p class="cols">id, user_id, goal_id, wallet_id, transaction_id, type, amount, note, occurred_at,
+                        created_at, updated_at, deleted_at</p>
+                </details>
+                <details>
+                    <summary>/installments</summary>
+                    <p class="cols">id, user_id, wallet_id, name, total_amount, tenor, paid_tenor, monthly_amount,
+                        due_day, next_due_date, interest_rate, status, reminder_days_before, reminder_time, note,
+                        created_at, updated_at, deleted_at</p>
+                </details>
+                <details>
+                    <summary>/installment_payments</summary>
+                    <p class="cols">id, user_id, installment_id, wallet_id, transaction_id, tenor_number, amount,
+                        paid_at, note, created_at, updated_at, deleted_at</p>
+                </details>
+            </section>
+
+            <section id="chat">
+                <h2>Chat</h2>
+                <details>
+                    <summary>/conversations</summary>
+                    <p class="cols">id, type, created_by, last_message_at, created_at, updated_at</p>
+                </details>
+                <details>
+                    <summary>/conversation_members</summary>
+                    <p class="cols">conversation_id, user_id, is_muted, last_read_at, joined_at</p>
+                    <p>Tabel ini tidak memiliki <code>id</code>. Untuk PATCH dan DELETE, filter dengan
+                        <code>conversation_id</code> dan <code>user_id</code>.
+                    </p>
+                </details>
+                <details>
+                    <summary>/messages</summary>
+                    <p class="cols">id, conversation_id, sender_id, reply_to_id, type, content, media_url, metadata,
+                        status, sent_at, delivered_at, read_at, deleted_for_everyone_at, deleted_for_user_ids,
+                        created_at, updated_at</p>
+                </details>
+            </section>
+
+            <section id="ai">
+                <h2>AI</h2>
+                <details>
+                    <summary>/ai_conversations</summary>
+                    <p class="cols">id, user_id, title, created_at, updated_at</p>
+                </details>
+                <details>
+                    <summary>/ai_messages</summary>
+                    <p class="cols">id, conversation_id, user_id, role, content, tool_calls, feedback, created_at</p>
+                </details>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
