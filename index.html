@@ -135,6 +135,10 @@
             background: #9a6200
         }
 
+        .put {
+            background: #6b4fbb
+        }
+
         .delete {
             background: #b3302f
         }
@@ -165,12 +169,15 @@
     <div class="layout">
         <nav>
             <a href="#mulai">Memulai</a>
+            <a href="#auth">Autentikasi</a>
             <a href="#operasi">Operasi</a>
             <a href="#query">Parameter query</a>
             <a href="#akun">Akun dan notifikasi</a>
             <a href="#keuangan">Keuangan</a>
             <a href="#chat">Chat</a>
             <a href="#ai">AI</a>
+            <a href="#storage">Storage</a>
+            <a href="#realtime">Realtime</a>
         </nav>
 
         <main>
@@ -182,6 +189,98 @@
                 <pre><code>apikey: YOUR_API_KEY
 Authorization: Bearer USER_ACCESS_TOKEN
 Content-Type: application/json</code></pre>
+            </section>
+
+            <section id="auth">
+                <h2>Autentikasi</h2>
+                <p>Base URL Auth:</p>
+                <pre><code>https://heqnundqluiztzplctnu.supabase.co/auth/v1</code></pre>
+                <table>
+                    <tr>
+                        <th>Endpoint</th>
+                        <th>Fungsi</th>
+                        <th>Header wajib</th>
+                        <th>Respons sukses</th>
+                    </tr>
+                    <tr>
+                        <td><span class="m post">POST</span><code>/signup</code></td>
+                        <td>Daftar akun baru (email &amp; kata sandi)</td>
+                        <td><code>apikey</code></td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m post">POST</span><code>/token?grant_type=password</code></td>
+                        <td>Login dengan email &amp; kata sandi</td>
+                        <td><code>apikey</code></td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m post">POST</span><code>/token?grant_type=refresh_token</code></td>
+                        <td>Memperbarui <code>access_token</code></td>
+                        <td><code>apikey</code></td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m post">POST</span><code>/logout</code></td>
+                        <td>Keluar dan mencabut session</td>
+                        <td><code>apikey</code>, <code>Authorization</code></td>
+                        <td>204</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m get">GET</span><code>/user</code></td>
+                        <td>Mengambil data user saat ini</td>
+                        <td><code>apikey</code>, <code>Authorization</code></td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m put">PUT</span><code>/user</code></td>
+                        <td>Mengubah kata sandi atau metadata user</td>
+                        <td><code>apikey</code>, <code>Authorization</code></td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m post">POST</span><code>/recover</code></td>
+                        <td>Mengirim email reset kata sandi</td>
+                        <td><code>apikey</code></td>
+                        <td>200</td>
+                    </tr>
+                </table>
+
+                <p>Contoh request:</p>
+                <details>
+                    <summary>Sign Up (POST /signup)</summary>
+                    <pre><code>curl -X POST "https://heqnundqluiztzplctnu.supabase.co/auth/v1/signup" \
+  -H "apikey: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"raka@example.com","password":"Password123!","data":{"full_name":"Raka"}}'</code></pre>
+                </details>
+                <details>
+                    <summary>Login (POST /token?grant_type=password)</summary>
+                    <pre><code>curl -X POST "https://heqnundqluiztzplctnu.supabase.co/auth/v1/token?grant_type=password" \
+  -H "apikey: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"raka@example.com","password":"Password123!"}'</code></pre>
+                </details>
+                <details>
+                    <summary>Refresh Token (POST /token?grant_type=refresh_token)</summary>
+                    <pre><code>curl -X POST "https://heqnundqluiztzplctnu.supabase.co/auth/v1/token?grant_type=refresh_token" \
+  -H "apikey: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"refresh_token":"USER_REFRESH_TOKEN"}'</code></pre>
+                </details>
+                <details>
+                    <summary>Logout (POST /logout)</summary>
+                    <pre><code>curl -X POST "https://heqnundqluiztzplctnu.supabase.co/auth/v1/logout" \
+  -H "apikey: YOUR_API_KEY" \
+  -H "Authorization: Bearer USER_ACCESS_TOKEN"</code></pre>
+                </details>
+                <details>
+                    <summary>Reset Kata Sandi (POST /recover)</summary>
+                    <pre><code>curl -X POST "https://heqnundqluiztzplctnu.supabase.co/auth/v1/recover" \
+  -H "apikey: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"raka@example.com"}'</code></pre>
+                </details>
             </section>
 
             <section id="operasi">
@@ -261,7 +360,11 @@ Content-Type: application/json</code></pre>
                         default_currency, locale, theme, accent_color, balance_card_style, date_format, number_format,
                         first_day_of_week, financial_month_start_day, reduce_motion, hide_balance, analytics_enabled,
                         privacy_allow_messages, privacy_show_online, privacy_read_receipts, notification_preferences,
-                        last_seen_at, created_at, updated_at</p>
+                        onboarding_completed, last_seen_at, created_at, updated_at</p>
+                </details>
+                <details>
+                    <summary>/friendships</summary>
+                    <p class="cols">id, requester_id, addressee_id, status, created_at, updated_at</p>
                 </details>
                 <details>
                     <summary>/notifications</summary>
@@ -354,6 +457,10 @@ Content-Type: application/json</code></pre>
                         status, sent_at, delivered_at, read_at, deleted_for_everyone_at, deleted_for_user_ids,
                         created_at, updated_at</p>
                 </details>
+                <details>
+                    <summary>/message_reactions</summary>
+                    <p class="cols">id, message_id, user_id, emoji, created_at</p>
+                </details>
             </section>
 
             <section id="ai">
@@ -366,6 +473,85 @@ Content-Type: application/json</code></pre>
                     <summary>/ai_messages</summary>
                     <p class="cols">id, conversation_id, user_id, role, content, tool_calls, feedback, created_at</p>
                 </details>
+                <details>
+                    <summary>/ai_usage_logs</summary>
+                    <p class="cols">id, user_id, provider, model, prompt_tokens, completion_tokens, status, created_at
+                    </p>
+                </details>
+            </section>
+
+            <section id="storage">
+                <h2>Storage</h2>
+                <p>Base URL Storage:</p>
+                <pre><code>https://heqnundqluiztzplctnu.supabase.co/storage/v1</code></pre>
+                <table>
+                    <tr>
+                        <th>Bucket</th>
+                        <th>Akses</th>
+                        <th>Format path</th>
+                    </tr>
+                    <tr>
+                        <td><code>avatars</code></td>
+                        <td>Publik (baca), Pemilik (tulis/hapus)</td>
+                        <td><code>{user_id}/{nama_file}</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>banners</code></td>
+                        <td>Publik (baca), Pemilik (tulis/hapus)</td>
+                        <td><code>{user_id}/{nama_file}</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>receipts</code></td>
+                        <td>Privat (khusus pemilik)</td>
+                        <td><code>{user_id}/{nama_file}</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>chat-media</code></td>
+                        <td>Privat (anggota percakapan)</td>
+                        <td><code>{conversation_id}/{nama_file}</code></td>
+                    </tr>
+                </table>
+                <p>Operasi objek:</p>
+                <table>
+                    <tr>
+                        <th>Endpoint</th>
+                        <th>Fungsi</th>
+                        <th>Respons sukses</th>
+                    </tr>
+                    <tr>
+                        <td><span class="m post">POST</span><code>/object/{bucket}/{path}</code></td>
+                        <td>Unggah file baru</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m put">PUT</span><code>/object/{bucket}/{path}</code></td>
+                        <td>Timpa / perbarui file</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m get">GET</span><code>/object/{bucket}/{path}</code></td>
+                        <td>Unduh file privat (wajib <code>Authorization</code>)</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m get">GET</span><code>/object/public/{bucket}/{path}</code></td>
+                        <td>Akses file publik</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td><span class="m delete">DELETE</span><code>/object/{bucket}/{path}</code></td>
+                        <td>Hapus file</td>
+                        <td>200</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="realtime">
+                <h2>Realtime</h2>
+                <p>WebSocket Endpoint:</p>
+                <pre><code>wss://heqnundqluiztzplctnu.supabase.co/realtime/v1/websocket?apikey=YOUR_API_KEY&amp;vsn=1.0.0</code></pre>
+                <p>Tabel yang aktif di publikasi <code>supabase_realtime</code> (Postgres Changes):</p>
+                <p class="cols">public.messages, public.conversations, public.notifications, public.message_reactions</p>
             </section>
         </main>
     </div>
